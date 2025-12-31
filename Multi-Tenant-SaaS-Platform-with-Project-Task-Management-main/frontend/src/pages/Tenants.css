@@ -1,0 +1,95 @@
+.tenants-page {
+    padding: 2rem;
+    background-color: var(--background-bg);
+    min-height: calc(100vh - 64px);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+}
+
+.tenants-card {
+    background: var(--surface-white);
+    border-radius: var(--radius-xl);
+    padding: 0;
+    /* Softened shadow to match the foggy aesthetic */
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
+    max-width: 100%;
+    overflow: hidden;
+    /* Border using the foggy grey subtle variable */
+    border: 1px solid var(--border-subtle);
+}
+
+.tenants-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tenants-table th,
+.tenants-table td {
+    text-align: left;
+    padding: 1rem 1.5rem;
+    /* Misty border between rows */
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.tenants-table th {
+    font-weight: 600;
+    /* Medium charcoal for header to create a soft separation */
+    background-color: #222222; 
+    color: var(--text-main);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.5rem;
+}
+
+.tenants-table tr:last-child td {
+    border-bottom: none;
+}
+
+.tenants-table tr:hover td {
+    /* Foggy highlight on hover - uses surface-light from your theme */
+    background-color: var(--surface-light);
+    color: var(--text-main);
+}
+
+/* Column Widths & Alignment (Logic Preserved) */
+.tenants-table th:nth-child(1),
+.tenants-table td:nth-child(1) {
+    width: 25%;
+    text-align: left;
+    color: var(--text-main); /* Keeping the name emphasized in soft white */
+}
+
+.tenants-table th:nth-child(2),
+.tenants-table td:nth-child(2) {
+    width: 20%;
+    text-align: left;
+}
+
+.tenants-table th:nth-child(3),
+.tenants-table td:nth-child(3) {
+    width: 15%;
+    text-align: left;
+}
+
+.tenants-table th:nth-child(4),
+.tenants-table td:nth-child(4),
+.tenants-table th:nth-child(5),
+.tenants-table td:nth-child(5) {
+    width: 10%;
+    text-align: center;
+}
+
+.tenants-table th:nth-child(6),
+.tenants-table td:nth-child(6) {
+    width: 20%;
+    text-align: center;
+}

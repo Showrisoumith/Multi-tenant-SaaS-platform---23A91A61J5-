@@ -1,0 +1,106 @@
+.users-page {
+  padding: 2rem;
+  background-color: var(--background-bg);
+  min-height: calc(100vh - 64px);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+}
+
+.users-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-xl);
+  padding: 0;
+  /* Softer shadow for the Foggy Grey aesthetic */
+  box-shadow: var(--shadow-md); 
+  max-width: 100%;
+  overflow: hidden;
+  /* Soft grey border */
+  border: 1px solid var(--border-subtle);
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  text-align: left;
+  padding: 1rem 1.5rem;
+  /* Misty border between rows */
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+/* Header Styling - Slightly darker than the card but lighter than the background */
+.users-table th {
+  font-weight: 600;
+  background-color: #222222; /* Foggy header bg */
+  color: var(--text-main);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #444444;
+}
+
+.users-table th:nth-child(1) { width: 40%; }
+.users-table th:nth-child(2) { width: 15%; }
+.users-table th:nth-child(3) { width: 15%; }
+.users-table th:nth-child(4) { width: 15%; }
+.users-table th:nth-child(5) { width: 15%; text-align: right; }
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table tr:hover td {
+  /* Soft grey highlight on hover */
+  background-color: var(--surface-light); 
+  color: var(--text-main);
+}
+
+.role-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  /* Border adds structure in low-contrast themes */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Role colors - Desaturated tones to match the "Fog" vibe */
+.role-badge.tenant_admin {
+  background: rgba(136, 136, 136, 0.2); /* Muted Grey-Blue */
+  color: #b0b0b0; 
+}
+
+.role-badge.super_admin {
+  background: rgba(200, 200, 200, 0.1); /* Soft Fog */
+  color: #ffffff; 
+}
+
+.role-badge.user {
+  background: rgba(85, 85, 85, 0.2); /* Darker Mist */
+  color: #909090; 
+}
+
+.loading-text,
+.empty-text {
+  padding: 3rem;
+  color: var(--text-light);
+  text-align: center;
+  font-size: 1rem;
+  background-color: var(--surface-white);
+}

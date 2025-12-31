@@ -1,0 +1,186 @@
+/* =========================================
+   GLOBAL DESIGN SYSTEM - FOGGY GREY
+   ========================================= */
+   :root {
+    /* SOFT MONOCHROME PALETTE */
+    --primary-color: #e0e0e0;       /* Soft Light Grey/Off-white */
+    --primary-hover: #ffffff; 
+    --secondary-color: #888888;     /* Mid-tone Grey for accents */
+    --background-bg: #1c1c1c;       /* Muted Charcoal (not pure black) */
+    --surface-white: #2a2a2a;       /* Medium Grey Surface */
+    --surface-light: #333333;       /* Slightly lighter for hover states */
+  
+    --text-main: #f5f5f5;           /* Soft White text */
+    --text-secondary: #a0a0a0;      /* Muted Foggy text */
+    --text-light: #707070;          /* Dimmed text */
+  
+    --success-color: #a3b18a;       /* Muted Sage Green */
+    --warning-color: #e9c46a;       /* Muted Gold */
+    --danger-color: #e76f51;        /* Muted Terracotta */
+  
+    /* SHADOWS (Softer for low contrast) */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5);
+  
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --transition-fast: 0.25s ease;
+    
+    /* BORDERS (The "Fog" line) */
+    --border-subtle: #3d3d3d;
+  }
+  
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-bg);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  /* =========================================
+     AUTH PAGES (Login / Register)
+     ========================================= */
+  .auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #252525 0%, #1c1c1c 100%);
+    padding: 20px;
+  }
+  
+  .auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface-white);
+    padding: 2.5rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-subtle);
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .auth-card h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+    font-weight: 600; /* Slightly lighter weight for minimalist look */
+    color: var(--text-main);
+  }
+  
+  /* FORM ELEMENTS */
+  .auth-card label {
+    color: var(--text-secondary);
+  }
+  
+  .auth-card input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #202020; /* Inset foggy look */
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    border-radius: var(--radius-md);
+    transition: var(--transition-fast);
+  }
+  
+  .auth-card input:focus {
+    outline: none;
+    border-color: #555555;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+  }
+  
+  .auth-card button {
+    width: 100%;
+    padding: 0.875rem;
+    background-color: var(--primary-color);
+    color: #1c1c1c; /* Contrast text on button */
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: var(--transition-fast);
+  }
+  
+  .auth-card button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+  
+  /* SHARED CONTROLS */
+  .secondary-btn {
+    background-color: var(--surface-light);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .secondary-btn:hover {
+    background-color: #444444;
+    border-color: #666666;
+  }
+  
+  .control-input {
+    background-color: #202020;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+  }
+  
+  /* MODAL & UI COMPONENTS */
+  .modal {
+    background: var(--surface-white);
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .modal input, .modal textarea, .modal select {
+    background-color: #202020;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+  }
+  
+  .toggle-container {
+    background: #202020;
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .slider {
+    background-color: #444444;
+  }
+  
+  /* CHECKBOX FIX */
+  .checkbox label {
+    color: var(--text-secondary);
+  }
+  
+  .checkbox input[type="checkbox"] {
+    accent-color: var(--text-secondary);
+  }
+  /* =========================================
+   CHECKBOX ALIGNMENT FIX
+   ========================================= */
+.checkbox {
+  display: flex;
+  flex-direction: row;      /* Forces items onto one line */
+  align-items: center;      /* Centers checkbox vertically with text */
+  justify-content: flex-start; /* Keeps them to the left */
+  gap: 0.75rem;             /* Adds clean spacing between box and text */
+  margin: 1.25rem 0;        /* Consistent spacing from other fields */
+  cursor: pointer;          /* Makes the whole row feel interactive */
+  user-select: none;        /* Prevents accidental text highlighting */
+}
+
+.checkbox input[type="checkbox"] {
+  width: 18px !important;   /* Fixed size for the box */
+  height: 18px !important;
+  margin: 0;                /* Removes browser default margins */
+  cursor: pointer;
+  accent-color: var(--secondary-color); /* Matches your Electric Blue theme */
+}
+
+.checkbox label {
+  display: inline;          /* Prevents label from jumping to new line */
+  margin-bottom: 0;         /* Removes existing bottom margin from labels */
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}

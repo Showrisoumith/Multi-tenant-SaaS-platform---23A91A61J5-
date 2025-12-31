@@ -1,0 +1,265 @@
+/* =========================
+   PROJECTS PAGE
+   ========================= */
+   .projects-page {
+    padding: 2rem;
+    background-color: var(--background-bg);
+    min-height: calc(100vh - 64px);
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .projects-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+  }
+  
+  /* =========================
+     BUTTONS (Foggy Grey Style)
+     ========================= */
+  .primary-btn {
+    background-color: var(--primary-color);
+    color: #1c1c1c; /* Dark grey text on off-white button */
+    border: none;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* Softer shadow for foggy theme */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .primary-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
+  
+  
+  /* =========================
+     PROJECT GRID
+     ========================= */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .project-card {
+    background: var(--surface-white);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-fast);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    /* Use text-light for a subtle misty border on hover */
+    border-color: var(--text-light);
+  }
+  
+  .project-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 0.5rem 0;
+  }
+  
+  .project-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+  }
+  
+  /* =========================
+     STATUS BADGES (Foggy Theme - Desaturated)
+     ========================= */
+  .status {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .status.active {
+    background: rgba(160, 160, 160, 0.15);
+    color: #d0d0d0;
+  }
+  
+  .status.completed {
+    background: rgba(163, 177, 138, 0.2); /* Muted Sage */
+    color: #a3b18a;
+  }
+  
+  .status.archived {
+    background: rgba(112, 112, 112, 0.15);
+    color: #888888;
+  }
+  
+  /* =========================
+     CARD ACTIONS
+     ========================= */
+  .card-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1rem;
+  }
+  
+  .card-actions button {
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-light);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: var(--transition-fast);
+    flex: 1;
+  }
+  
+  .card-actions button:hover {
+    background-color: #444444;
+    border-color: #666666;
+    color: var(--text-main);
+  }
+  
+  .card-actions .danger {
+    color: #e76f51; /* Muted Terracotta */
+    border-color: rgba(231, 111, 81, 0.3);
+    background-color: rgba(231, 111, 81, 0.05);
+  }
+  
+  .card-actions .danger:hover {
+    background-color: rgba(231, 111, 81, 0.15);
+    border-color: #e76f51;
+  }
+  
+  /* =========================
+     MODAL
+     ========================= */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 28, 28, 0.8); /* Foggy dark overlay */
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    animation: fadeIn 0.2s ease-out;
+  }
+  
+  .modal {
+    background: var(--surface-white);
+    width: 90%;
+    max-width: 500px;
+    padding: 2.5rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-subtle);
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .modal h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+  
+  .modal label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .modal input,
+  .modal textarea,
+  .modal select {
+    width: 100%;
+    margin-bottom: 1.25rem;
+    padding: 0.875rem;
+    background-color: #202020; /* Darker inset grey */
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+    box-sizing: border-box;
+  }
+  
+  .modal input:focus,
+  .modal textarea:focus,
+  .modal select:focus {
+    outline: none;
+    border-color: #666666;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+  }
+  
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  .modal-actions button {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  
+  .modal-actions button[type="button"] {
+    background: var(--surface-light);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+  }
+  
+  .modal-actions button[type="button"]:hover {
+    background: #444444;
+    color: var(--text-main);
+  }
+  
+  .modal-actions button[type="submit"] {
+    background: var(--primary-color);
+    color: #1c1c1c;
+  }
+  
+  .modal-actions button[type="submit"]:hover {
+    background: var(--primary-hover);
+  }

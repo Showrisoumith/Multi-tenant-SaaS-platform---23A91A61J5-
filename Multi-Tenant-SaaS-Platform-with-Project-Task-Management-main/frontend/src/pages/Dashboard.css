@@ -1,0 +1,234 @@
+/* =========================
+   PAGE LAYOUT
+   ========================= */
+   .dashboard-page {
+    padding: 2rem;
+    background-color: var(--background-bg);
+    min-height: calc(100vh - 64px);
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .dashboard-page h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1.5rem;
+  }
+  
+  /* =========================
+     STATS GRID
+     ========================= */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  /* =========================
+     STAT CARDS
+     ========================= */
+  .card {
+    background: var(--surface-white);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-fast);
+    position: relative;
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .card h3 {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .card p {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+  }
+  
+  /* Hover / clickable */
+  .card.clickable:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: #666666; /* Subtle misty border on hover */
+  }
+  
+  /* Left border accent - Muted for Foggy aesthetic */
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1rem;
+    bottom: 1rem;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--text-light);
+    opacity: 0.6;
+  }
+  
+  .card.card-success::before {
+    background: var(--success-color); /* Muted Sage */
+  }
+  
+  .card.card-warning::before {
+    background: var(--warning-color); /* Muted Gold */
+  }
+  
+  /* =========================
+     SECTIONS
+     ========================= */
+  .dashboard-section {
+    background: var(--surface-white);
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    margin-top: 2.5rem;
+    border: 1px solid var(--border-subtle);
+  }
+  
+  .dashboard-section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  
+  /* =========================
+     RECENT PROJECTS & TASKS
+     ========================= */
+  .recent-projects,
+  .task-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  
+  .recent-project-card,
+  .task-card {
+    /* Inset grey look to create depth against the card surface */
+    background: #202020; 
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    transition: var(--transition-fast);
+    cursor: pointer;
+    position: relative;
+  }
+  
+  .recent-project-card:hover,
+  .task-card:hover {
+    background: #2a2a2a;
+    transform: translateY(-2px);
+    border-color: #555555;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .recent-project-card h4,
+  .task-card h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin: 0 0 0.5rem 0;
+  }
+  
+  .recent-project-card p,
+  .task-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  
+  /* Arrow indicator - Muted Foggy look */
+  .recent-project-card::after {
+    content: "→";
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%) translateX(-10px);
+    opacity: 0;
+    color: var(--text-main);
+    transition: var(--transition-fast);
+    font-weight: bold;
+  }
+  
+  /* Task specific styling */
+  .task-card {
+    border-left: 4px solid var(--text-light);
+    padding: 1.5rem;
+  }
+  
+  .task-card:hover {
+    border-left-color: var(--text-main);
+  }
+  
+  .task-meta {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  
+  /* =========================
+     STATUS BADGES (Muted Foggy Style)
+     ========================= */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .status.active, .status.in_progress {
+    background: rgba(160, 160, 160, 0.15);
+    color: #d0d0d0;
+  }
+  
+  .status.completed {
+    background: rgba(163, 177, 138, 0.2); /* Muted Sage Green */
+    color: #a3b18a;
+  }
+  
+  .status.archived {
+    background: rgba(112, 112, 112, 0.15);
+    color: #888888;
+  }
+  
+  .status.todo {
+    background: rgba(233, 196, 106, 0.15); /* Muted Gold */
+    color: #e9c46a;
+  }
+  
+  /* FILTER / SELECT */
+  select {
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: #181818;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+  }
+  
+  select:focus {
+    border-color: #666666;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+  }
